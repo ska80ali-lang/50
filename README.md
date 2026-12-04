@@ -52,7 +52,7 @@ Everything unconfirmed lives in `lib/site-config.ts` (`siteConfig`). Nothing is 
 
 | # | Item | Where | Current state |
 |---|------|-------|---------------|
-| 1 | SuperProfile checkout URL | `CHECKOUT_URL` | **Placeholder — still to add** |
+| 1 | SuperProfile checkout URL | `CHECKOUT_URL` | Added ✅ |
 | 2 | Product language | `siteConfig.language` | English & Hindi ✅ |
 | 3 | Selling price | `siteConfig.price` | **₹199** ✅ (hero, package, final CTA, mobile bar) |
 | 4 | All 6 bonuses in current offer? | `siteConfig.bonusesIncluded` | `true` — confirm |

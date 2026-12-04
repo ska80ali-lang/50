@@ -17,7 +17,8 @@
  * constant. While it starts with "#", buttons stay on this page
  * (a harmless placeholder anchor) — no checkout or payment happens here.
  */
-export const CHECKOUT_URL = "#checkout-link-not-added";
+export const CHECKOUT_URL =
+  "https://superprofile.bio/vp/50-memory-techniques-every-student-should-know---6-bonus-study-tools?checkout=true";
 
 export const isCheckoutConfigured = !CHECKOUT_URL.startsWith("#");
 
