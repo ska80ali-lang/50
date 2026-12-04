@@ -36,7 +36,7 @@ export function GuideModules() {
           </p>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <ul className="mt-10 grid gap-3.5 sm:mt-12 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {modules.map((m, i) => {
             const Icon = icons[m.icon];
             return (
@@ -44,19 +44,23 @@ export function GuideModules() {
                 key={m.title}
                 data-reveal
                 style={{ ["--d" as string]: i % 4 }}
-                className="card group flex flex-col p-5 transition-all sm:p-6 duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-[var(--shadow-lift)]"
+                className="card group relative flex flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-[var(--shadow-lift)] sm:p-6"
               >
-                <div className="flex items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-xl bg-sky text-royal transition-colors group-hover:bg-royal group-hover:text-white">
+                <span
+                  className="absolute right-6 top-[38px] hidden text-xs font-bold tabular-nums text-slate/60 sm:block"
+                  aria-hidden
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {/* Phones: icon and title share one row. Larger screens: icon above title. */}
+                <div className="flex items-center gap-3.5 sm:block">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-sky text-royal transition-colors group-hover:bg-royal group-hover:text-white">
                     <Icon className="size-5" aria-hidden />
                   </span>
-                  <span className="text-xs font-bold tabular-nums text-slate/60" aria-hidden>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <h3 className="text-[1.08rem] font-bold leading-snug text-navy sm:mt-5">{m.title}</h3>
                 </div>
-                <h3 className="mt-4 text-[1.08rem] sm:mt-5 font-bold leading-snug text-navy">{m.title}</h3>
-                <p className="mt-2 text-[0.93rem] leading-relaxed text-slate">{m.desc}</p>
-                <ul className="mt-4 flex flex-wrap gap-1.5 pt-1" aria-label={`Example techniques: ${m.title}`}>
+                <p className="mt-3 text-[0.93rem] leading-relaxed text-slate sm:mt-2">{m.desc}</p>
+                <ul className="mt-3.5 flex sm:mt-4 flex-wrap gap-1.5 pt-1" aria-label={`Example techniques: ${m.title}`}>
                   {m.items.map((t) => (
                     <li
                       key={t}
