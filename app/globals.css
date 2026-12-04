@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101a2c;
+  --color-navy-2: #16233b;
+  --color-navy-3: #1f2f4d;
+  --color-royal: #2457d6;
+  --color-royal-dark: #1c46b0;
+  --color-royal-light: #4b7bf0;
+  --color-sky: #eaf3ff;
+  --color-sky-2: #f5f9ff;
+  --color-ink: #172033;
+  --color-slate: #5b6477;
+  --color-line: #e6eaf0;
+  --color-gold: #ffc857;
+  --color-gold-dark: #b5830f;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(16 26 44 / 0.04), 0 8px 24px -8px rgb(16 26 44 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(16 26 44 / 0.05), 0 18px 40px -14px rgb(16 26 44 / 0.22);
+  --shadow-cta: 0 10px 24px -10px rgb(36 87 214 / 0.65);
+
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+    overflow-x: clip;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(36 87 214 / 0.18);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-royal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.8rem] font-bold uppercase tracking-[0.14em] text-royal;
+  }
+  .section-title {
+    @apply text-[1.75rem] leading-[1.15] font-extrabold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.6rem];
+    text-wrap: balance;
+  }
+  .section-lead {
+    @apply mt-4 text-base leading-relaxed text-slate sm:text-lg;
+    text-wrap: pretty;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+/* ---------- Entrance animations ---------- */
+
+.hero-in > * {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-in > *:nth-child(2) { animation-delay: 60ms; }
+.hero-in > *:nth-child(3) { animation-delay: 120ms; }
+.hero-in > *:nth-child(4) { animation-delay: 180ms; }
+.hero-in > *:nth-child(5) { animation-delay: 240ms; }
+.hero-in > *:nth-child(6) { animation-delay: 300ms; }
+
+/* Scroll reveal: content is only hidden once JS has confirmed it can reveal it. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- CSS book mockup ---------- */
+
+.book-scene {
+  perspective: 1400px;
+}
+.book {
+  position: relative;
+  transform: rotateY(-16deg) rotateX(2deg);
+  transform-origin: 40% 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.book-scene:hover .book {
+  transform: rotateY(-9deg) rotateX(1deg);
+}
+.book-cover {
+  position: relative;
+  z-index: 2;
+  border-radius: 3px 8px 8px 3px;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    28px 36px 50px -18px rgb(16 26 44 / 0.55),
+    8px 10px 18px -8px rgb(16 26 44 / 0.35);
+}
+/* spine highlight + crease */
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.35) 0%,
+    rgb(255 255 255 / 0.18) 1.6%,
+    rgb(0 0 0 / 0.18) 3.6%,
+    transparent 7%,
+    transparent 86%,
+    rgb(255 255 255 / 0.06) 100%
+  );
+}
+/* page block peeking out on the right */
+.book-pages {
+  position: absolute;
+  z-index: 1;
+  top: 1.6%;
+  bottom: 1.6%;
+  right: -3.2%;
+  width: 6%;
+  border-radius: 0 4px 4px 0;
+  background:
+    linear-gradient(90deg, rgb(16 26 44 / 0.22), transparent 40%),
+    repeating-linear-gradient(180deg, #ffffff 0 2px, #e3e8ef 2px 3px);
+  box-shadow: 6px 8px 16px -6px rgb(16 26 44 / 0.35);
+}
+.book-shadow {
+  position: absolute;
+  left: 6%;
+  right: -2%;
+  bottom: -22px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(16 26 44 / 0.3), transparent);
+  filter: blur(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .book, .book-scene:hover .book {
+    transform: rotateY(-12deg) rotateX(2deg);
+  }
+}
+
+/* Hand-drawn style underline */
+.scribble {
+  position: relative;
+  white-space: nowrap;
+}
+.scribble svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.18em;
+  width: 104%;
+  height: 0.42em;
+  z-index: -1;
+}
+
+/* Dotted grid backgrounds */
+.bg-dots {
+  background-image: radial-gradient(rgb(36 87 214 / 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.bg-dots-dark {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbar utility (unused for layout; no forced horizontal scroll) */
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* FAQ height animation using grid rows */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.faq-panel > div {
+  overflow: hidden;
+}

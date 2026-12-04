@@ -1,0 +1,89 @@
+/**
+ * ============================================================
+ *  SITE CONFIGURATION — the ONE place to edit launch details
+ * ============================================================
+ *
+ * Everything the owner still needs to confirm lives here.
+ * Values set to `null` are treated as "not confirmed yet":
+ * the page either hides the related UI or shows a clearly
+ * bracketed placeholder (see README → "Pre-launch checklist").
+ */
+
+/**
+ * TODO(owner): Replace with the final SuperProfile checkout URL,
+ * e.g. "https://superprofile.bio/vp/your-product-id".
+ *
+ * Every "Get the Guide" button on the page reads from this single
+ * constant. While it starts with "#", buttons stay on this page
+ * (a harmless placeholder anchor) — no checkout or payment happens here.
+ */
+export const CHECKOUT_URL = "#checkout-link-not-added";
+
+export const isCheckoutConfigured = !CHECKOUT_URL.startsWith("#");
+
+export const siteConfig = {
+  /** Brand/store name shown in the header and footer. TODO(owner): confirm. */
+  brandName: "Memory Mastery",
+
+  productTitle: "50 Memory Techniques Every Student Should Know",
+  productSubtitle: "The Student’s Memory Mastery Guide",
+
+  /**
+   * Public URL of the deployed site. Used for canonical/OG/sitemap.
+   * Set NEXT_PUBLIC_SITE_URL in Vercel, or edit the fallback.
+   */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+
+  cta: {
+    primary: "Get the Guide",
+    secondary: "Explore What’s Inside",
+    /** Shown under the final CTA. Switch once SuperProfile is confirmed as checkout + delivery provider. */
+    checkoutNote: "Continue to checkout to complete your purchase.",
+    // checkoutNote: "Secure checkout and product access are handled on the checkout page.",
+  },
+
+  /**
+   * Optional real assets. Leave `null` to use the built-in CSS mockups.
+   * Put files in /public/images and set e.g. "/images/product-cover.png".
+   */
+  images: {
+    /** Front cover, portrait, ideally ~1200×1600. Replaces the CSS book cover. */
+    productCover: null as string | null,
+    productCoverAlt:
+      "Front cover of 50 Memory Techniques Every Student Should Know — The Student’s Memory Mastery Guide",
+  },
+
+  /** Price is NOT displayed anywhere until set, e.g. "₹299". TODO(owner): confirm. */
+  price: null as string | null,
+
+  /** e.g. "English", "Hindi", "Bilingual (English + Hindi)". TODO(owner): confirm. */
+  language: null as string | null,
+
+  /** e.g. "Your files are delivered by email right after purchase." TODO(owner): confirm. */
+  deliveryDetails: null as string | null,
+
+  /** e.g. "Yes — download once and keep the files." TODO(owner): confirm, or leave null. */
+  accessDetails: null as string | null,
+
+  /** TODO(owner): confirm all six bonuses are part of the current offer. */
+  bonusesIncluded: true,
+
+  /**
+   * Hide FAQ items whose answers are still unconfirmed (instead of showing
+   * a bracketed owner placeholder). Set to true if you launch before confirming.
+   */
+  hideUnconfirmedFaqs: false,
+
+  /** Technical delivery info from the current product listing. Set to null to hide. */
+  fileSummary: "4 digital files · 16.09 MB total" as string | null,
+
+  /** Policy/contact links — only rendered when provided. TODO(owner): supply. */
+  links: {
+    privacy: null as string | null,
+    terms: null as string | null,
+    refund: null as string | null,
+    contact: null as string | null,
+  },
+
+  copyrightYear: new Date().getFullYear(),
+};
