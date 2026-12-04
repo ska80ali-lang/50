@@ -52,7 +52,11 @@ export const siteConfig = {
    */
   images: {
     /** Front cover, portrait, ideally ~1200×1600. Replaces the CSS book cover. */
-    productCover: null as string | null,
+    productCover: "/images/product-cover.webp" as string | null,
+    /** true when the cover file is already a 3D book mockup (transparent PNG/WebP), so it is shown as-is. */
+    coverIsMockup: true,
+    /** Pixel size of the cover file (used to keep its shape and avoid layout shift). */
+    coverSize: { width: 900, height: 1289 },
     productCoverAlt:
       "Front cover of 50 Memory Techniques Every Student Should Know — The Student’s Memory Mastery Guide",
   },

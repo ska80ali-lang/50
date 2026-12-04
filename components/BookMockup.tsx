@@ -14,7 +14,28 @@ export function BookMockup({
   float?: boolean;
   priority?: boolean;
 }) {
-  const cover = siteConfig.images.productCover;
+  const { productCover: cover, coverIsMockup, coverSize, productCoverAlt } = siteConfig.images;
+
+  // The supplied cover is already a finished 3D book: show it as-is.
+  if (cover && coverIsMockup) {
+    return (
+      <div className={className}>
+        <div className={float ? "motion-safe:animate-float" : ""}>
+          <Image
+            src={cover}
+            alt={productCoverAlt}
+            width={coverSize.width}
+            height={coverSize.height}
+            sizes="(min-width: 1024px) 340px, (min-width: 640px) 280px, 220px"
+            quality={90}
+            priority={priority}
+            className="h-auto w-full drop-shadow-[0_28px_30px_rgb(16_26_44_/_0.35)]"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`book-scene ${className}`}>
       <div className={float ? "motion-safe:animate-float" : ""}>

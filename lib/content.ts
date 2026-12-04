@@ -139,7 +139,7 @@ export const bonuses: {
     desc: "Quickly choose an approach for the exact problem you’re facing — without flipping back through the whole book.",
     points: ["Understanding · recall · formulas · dates & facts · sequences · long answers · exam day"],
     preview: "cheatsheet",
-    image: null,
+    image: "/images/bonus-1-cheat-sheet.webp",
   },
   {
     n: 2,
@@ -148,7 +148,7 @@ export const bonuses: {
     desc: "Work through formulas step by step: what it calculates, variables, units, when to use it, derivation and closed-book recall.",
     points: ["Explain → Write → Derive → Apply → Recall later", "Best for Maths, Physics & Chemistry"],
     preview: "formula",
-    image: null,
+    image: "/images/bonus-2-formula-sheet.webp",
   },
   {
     n: 3,
@@ -157,7 +157,7 @@ export const bonuses: {
     desc: "Turn each fact into a memory structure and a retrieval cue — with reverse recall and a check for look-alike facts.",
     points: ["Fact → Memory structure → Retrieval cue", "History, Polity, Geography & more"],
     preview: "datefact",
-    image: null,
+    image: "/images/bonus-3-date-fact-sheet.webp",
   },
   {
     n: 4,
@@ -166,7 +166,7 @@ export const bonuses: {
     desc: "Generate questions on definitions, comparisons, cause & effect, sequences and formulas — then track your recall score.",
     points: ["“What should I be able to answer without looking?”"],
     preview: "questions",
-    image: null,
+    image: "/images/bonus-4-active-recall.webp",
   },
   {
     n: 5,
@@ -175,7 +175,7 @@ export const bonuses: {
     desc: "Schedule recall sessions across Day 1, 3, 7, 15 and 30, and note what you forgot, confused or need to fix.",
     points: ["Adjust intervals based on recall performance"],
     preview: "calendar",
-    image: null,
+    image: "/images/bonus-5-30-day-calendar.webp",
   },
   {
     n: 6,
@@ -184,7 +184,7 @@ export const bonuses: {
     desc: "A structured plan for 7 days, 3 days, 1 day, 3 hours and 10 minutes before an exam — so you don’t restart from page 1.",
     points: ["Prioritize → Retrieve → Check → Fix → Retrieve again"],
     preview: "emergency",
-    image: null,
+    image: "/images/bonus-6-emergency-plan.webp",
   },
 ];
 

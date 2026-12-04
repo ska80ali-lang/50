@@ -60,7 +60,7 @@ Everything unconfirmed lives in `lib/site-config.ts` (`siteConfig`). Nothing is 
 | 6 | Access | `siteConfig.accessDetails` | Lifetime ✅ |
 | 7 | Support | `siteConfig.support` | ska80ali@gmail.com, reply within 24 hours ✅ |
 | 8 | Refund / Privacy / Terms | `/refund-policy`, `/privacy-policy`, `/terms` | Pages live ✅ — edit text in `app/*/page.tsx`, date in `siteConfig.policiesUpdated` |
-| 9 | Real cover & preview images | `siteConfig.images.productCover`, `bonuses[].image` | CSS mockups |
+| 9 | Real cover & preview images | `siteConfig.images.productCover`, `bonuses[].image` | Added ✅ (`public/images/*.webp`) |
 | 10 | Brand/store name | `siteConfig.brandName` | “Memory Mastery” ✅ |
 | 11 | Testimonials / analytics | — | None (intentionally) |
 | — | Site URL | `NEXT_PUBLIC_SITE_URL` env var | Falls back to `https://memorymastery.vercel.app` |

@@ -33,17 +33,20 @@ export function BonusResources() {
               style={{ ["--d" as string]: i % 3 }}
               className="group flex flex-col overflow-hidden rounded-3xl border border-white bg-white shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]"
             >
-              <div className="relative h-44 bg-gradient-to-br from-sky to-[#dce9ff] sm:h-60">
-                <span className="absolute left-4 top-3.5 z-10 rounded-full bg-navy px-2.5 py-1 sm:top-4 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-gold">
-                  Bonus {b.n}
-                </span>
+              <div className={`relative bg-gradient-to-br from-sky to-[#dce9ff] ${b.image ? "aspect-[3/2]" : "h-44 sm:h-60"}`}>
+                {!b.image && (
+                  <span className="absolute left-4 top-3.5 z-10 rounded-full bg-navy px-2.5 py-1 sm:top-4 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-gold">
+                    Bonus {b.n}
+                  </span>
+                )}
                 {b.image ? (
                   <Image
                     src={b.image}
                     alt={`Preview of ${b.title}`}
                     fill
                     sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                    className="object-contain p-6"
+                    quality={90}
+                    className="object-cover"
                   />
                 ) : (
                   /* Same preview on every screen; scaled down on phones to keep cards short. */
@@ -58,6 +61,11 @@ export function BonusResources() {
                 )}
               </div>
               <div className="flex flex-1 flex-col p-5 sm:p-6">
+                {b.image && (
+                  <span className="mb-3 w-fit rounded-full bg-navy px-2.5 py-1 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-gold">
+                    Bonus {b.n}
+                  </span>
+                )}
                 <p className="text-[0.8rem] font-bold uppercase tracking-[0.08em] text-royal">{b.tagline}</p>
                 <h3 className="mt-1.5 text-[1.15rem] font-bold leading-snug text-navy">{b.title}</h3>
                 <p className="mt-2 text-[0.95rem] sm:mt-2.5 leading-relaxed text-slate">{b.desc}</p>
