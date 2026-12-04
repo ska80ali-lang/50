@@ -79,7 +79,7 @@ export const siteConfig = {
    * Hide FAQ items whose answers are still unconfirmed (instead of showing
    * a bracketed owner placeholder). Set to true if you launch before confirming.
    */
-  hideUnconfirmedFaqs: true,
+  hideUnconfirmedFaqs: false,
 
   /** Technical delivery info from the current product listing. Set to null to hide. */
   fileSummary: "4 digital files · 16.09 MB total" as string | null,
