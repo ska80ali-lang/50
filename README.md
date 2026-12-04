@@ -69,7 +69,7 @@ Everything unconfirmed lives in `lib/site-config.ts` (`siteConfig`). Nothing is 
 
 If you need to launch before confirming items 2, 5 or 6, set `hideUnconfirmedFaqs: true` to hide those FAQ entries instead of showing bracketed placeholders.
 
-Technical delivery note (“4 digital files · 16.09 MB total”) comes from the current listing; change or set `fileSummary: null` to hide it.
+Technical delivery note (`fileSummary`) is hidden; set it to a string (e.g. "4 digital files · 16.09 MB total") to show it under the package CTA.
 
 ---
 

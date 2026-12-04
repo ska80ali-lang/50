@@ -82,7 +82,7 @@ export const siteConfig = {
   hideUnconfirmedFaqs: false,
 
   /** Technical delivery info from the current product listing. Set to null to hide. */
-  fileSummary: "4 digital files · 16.09 MB total" as string | null,
+  fileSummary: null as string | null, // e.g. "4 digital files · 16.09 MB total"
 
   /** Policy/contact links — only rendered when provided. TODO(owner): supply. */
   links: {
