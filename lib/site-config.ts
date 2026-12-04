@@ -22,7 +22,7 @@ export const CHECKOUT_URL = "#checkout-link-not-added";
 export const isCheckoutConfigured = !CHECKOUT_URL.startsWith("#");
 
 export const siteConfig = {
-  /** Brand/store name shown in the header and footer. TODO(owner): confirm. */
+  /** Brand/store name shown in the header and footer. */
   brandName: "Memory Mastery",
 
   productTitle: "50 Memory Techniques Every Student Should Know",
@@ -42,7 +42,7 @@ export const siteConfig = {
     primary: "Get the Guide",
     secondary: "Explore What’s Inside",
     /** Shown under the final CTA. Switch once SuperProfile is confirmed as checkout + delivery provider. */
-    checkoutNote: "Continue to checkout to complete your purchase.",
+    checkoutNote: "Instant access by email & WhatsApp · Lifetime access",
     // checkoutNote: "Secure checkout and product access are handled on the checkout page.",
   },
 
@@ -61,16 +61,25 @@ export const siteConfig = {
    * Selling price shown in the hero, package summary, final CTA and mobile bar.
    * Keep it identical to the price on the checkout page. Set to null to hide it everywhere.
    */
-  price: "₹299" as string | null,
+  price: "₹199" as string | null,
 
-  /** e.g. "English", "Hindi", "Bilingual (English + Hindi)". TODO(owner): confirm. */
-  language: null as string | null,
+  /** Language shown in the FAQ. */
+  language: "The guide is available in both English and Hindi." as string | null,
 
-  /** e.g. "Your files are delivered by email right after purchase." TODO(owner): confirm. */
-  deliveryDetails: null as string | null,
+  /** How buyers receive the product (FAQ). */
+  deliveryDetails:
+    "You get instant access right after payment — the guide and bonus resources are sent to you by email and WhatsApp." as
+      | string
+      | null,
 
-  /** e.g. "Yes — download once and keep the files." TODO(owner): confirm, or leave null. */
-  accessDetails: null as string | null,
+  /** Access duration (FAQ). */
+  accessDetails: "Yes — you get lifetime access." as string | null,
+
+  /** Support contact shown in the FAQ, footer and policy pages. */
+  support: {
+    email: "ska80ali@gmail.com",
+    responseTime: "within 24 hours",
+  },
 
   /** TODO(owner): confirm all six bonuses are part of the current offer. */
   bonusesIncluded: true,
@@ -84,13 +93,16 @@ export const siteConfig = {
   /** Technical delivery info from the current product listing. Set to null to hide. */
   fileSummary: null as string | null, // e.g. "4 digital files · 16.09 MB total"
 
-  /** Policy/contact links — only rendered when provided. TODO(owner): supply. */
+  /** Policy/contact links shown in the footer. Set any to null to hide it. */
   links: {
-    privacy: null as string | null,
-    terms: null as string | null,
-    refund: null as string | null,
-    contact: null as string | null,
+    privacy: "/privacy-policy" as string | null,
+    terms: "/terms" as string | null,
+    refund: "/refund-policy" as string | null,
+    contact: "mailto:ska80ali@gmail.com" as string | null,
   },
+
+  /** Shown as "Last updated" on the policy pages. */
+  policiesUpdated: "4 December 2026",
 
   copyrightYear: new Date().getFullYear(),
 };

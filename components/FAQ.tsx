@@ -46,6 +46,17 @@ function buildFaqs(): FaqItem[] {
     });
   }
 
+  items.push(
+    {
+      q: "What if I don’t receive my access?",
+      a: `Email us at ${siteConfig.support.email} with your payment details and we’ll sort it out — we reply ${siteConfig.support.responseTime}. Please also check your spam/promotions folder and WhatsApp.`,
+    },
+    {
+      q: "Can I get a refund?",
+      a: "Because this is a digital product with instant access, all sales are final. If you were charged twice, or didn’t receive access and we can’t fix it, you get a full refund — see the Refund Policy linked below.",
+    },
+  );
+
   return siteConfig.hideUnconfirmedFaqs ? items.filter((i) => !i.pending) : items;
 }
 

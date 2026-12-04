@@ -52,20 +52,18 @@ Everything unconfirmed lives in `lib/site-config.ts` (`siteConfig`). Nothing is 
 
 | # | Item | Where | Current state |
 |---|------|-------|---------------|
-| 1 | SuperProfile checkout URL | `CHECKOUT_URL` | Placeholder anchor |
-| 2 | Product language | `siteConfig.language` | FAQ shows **[Confirm product language]** |
-| 3 | Selling price | `siteConfig.price` | **₹299** — shown in hero, package summary, final CTA and mobile bar; `null` hides it |
-| 4 | All 6 bonuses in current offer? | `siteConfig.bonusesIncluded` | `true` — set `false` to hide bonus section/claims |
-| 5 | Delivery method & timing | `siteConfig.deliveryDetails` | FAQ shows **[Add confirmed delivery instructions]** |
-| 6 | Lifetime / limited access | `siteConfig.accessDetails` | FAQ shows **[Confirm access duration]** |
-| 7 | Refund policy | `siteConfig.links.refund` | Hidden |
-| 8 | Contact / support | `siteConfig.links.contact` | Hidden |
-| 9 | Privacy Policy & Terms URLs | `siteConfig.links.privacy / terms` | Hidden |
-| 10 | Real cover & preview images | `siteConfig.images.productCover`, `bonuses[].image` | CSS mockups |
-| 11 | Brand/store name | `siteConfig.brandName` | “Memory Mastery” |
-| 12 | Approved testimonials | — | None included (intentionally) |
-| — | Final CTA note | `siteConfig.cta.checkoutNote` | Neutral wording; alternative commented out |
-| — | Site URL (canonical/OG/sitemap) | `NEXT_PUBLIC_SITE_URL` env var | `https://example.com` |
+| 1 | SuperProfile checkout URL | `CHECKOUT_URL` | **Placeholder — still to add** |
+| 2 | Product language | `siteConfig.language` | English & Hindi ✅ |
+| 3 | Selling price | `siteConfig.price` | **₹199** ✅ (hero, package, final CTA, mobile bar) |
+| 4 | All 6 bonuses in current offer? | `siteConfig.bonusesIncluded` | `true` — confirm |
+| 5 | Delivery | `siteConfig.deliveryDetails` | Instant, by email & WhatsApp ✅ |
+| 6 | Access | `siteConfig.accessDetails` | Lifetime ✅ |
+| 7 | Support | `siteConfig.support` | ska80ali@gmail.com, reply within 24 hours ✅ |
+| 8 | Refund / Privacy / Terms | `/refund-policy`, `/privacy-policy`, `/terms` | Pages live ✅ — edit text in `app/*/page.tsx`, date in `siteConfig.policiesUpdated` |
+| 9 | Real cover & preview images | `siteConfig.images.productCover`, `bonuses[].image` | CSS mockups |
+| 10 | Brand/store name | `siteConfig.brandName` | “Memory Mastery” ✅ |
+| 11 | Testimonials / analytics | — | None (intentionally) |
+| — | Site URL | `NEXT_PUBLIC_SITE_URL` env var | Falls back to `https://memorymastery.vercel.app` |
 
 If you need to launch before confirming items 2, 5 or 6, set `hideUnconfirmedFaqs: true` to hide those FAQ entries instead of showing bracketed placeholders.
 
@@ -118,7 +116,8 @@ app/
   icon.svg              Favicon
   robots.ts, sitemap.ts
 components/
-  Header.tsx            Announcement strip + sticky header
+  Header.tsx            Sticky header (tablet/desktop only)
+  LegalPage.tsx         Shared layout for the policy pages
   Hero.tsx              Headline, book mockup, benefits, primary CTA
   ValueStrip.tsx        486 pages · 50 techniques · 7 steps · 6 bonuses
   ProblemSection.tsx    Familiarity vs recall
@@ -147,7 +146,7 @@ public/images/          Optional real assets (see README.txt)
 ## 7. Notes on behaviour
 
 - **Animations** are CSS + one small IntersectionObserver. With `prefers-reduced-motion`, non-essential motion is removed; without JavaScript, all content is visible.
-- **Mobile sticky CTA** appears only after the hero button scrolls away, hides at the final CTA and footer, respects the iOS/Android safe area, and can be dismissed.
+- **Mobile sticky CTA** appears only after the hero button scrolls away, hides at the final CTA and footer, respects the iOS/Android safe area, and has no close button.
 - **FAQ** uses real buttons with `aria-expanded`/`aria-controls`, works with keyboard (Tab, Enter, Space) and touch.
 - **SEO**: title/description, canonical, Open Graph + Twitter card, generated OG image, robots.txt and sitemap.xml. No Product/Review structured data is emitted (price, availability and reviews are unconfirmed).
 - **Analytics**: none installed. Every CTA carries a `data-cta="<location>"` attribute so click tracking can be added later without markup changes.
