@@ -38,7 +38,12 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 16px;
+  }
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 80px;
+    }
   }
   body {
     @apply bg-white text-ink antialiased;
