@@ -3,6 +3,7 @@ import { facts } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import { BookMockup } from "./BookMockup";
 import { CTAButton } from "./CTAButton";
+import { PriceTag } from "./PriceTag";
 
 export function FinalCTA() {
   const reminders = [
@@ -42,9 +43,7 @@ export function FinalCTA() {
             ))}
           </ul>
           <div data-reveal className="mt-10">
-            {siteConfig.price && (
-              <p className="mb-4 text-3xl font-extrabold tracking-[-0.02em]">{siteConfig.price}</p>
-            )}
+            <PriceTag tone="dark" className="mb-6 justify-center lg:justify-start" />
             <CTAButton location="final" variant="gold" className="w-full sm:w-auto sm:min-w-[260px]" />
             <p className="mt-4 text-sm text-white/55">{siteConfig.cta.checkoutNote}</p>
           </div>

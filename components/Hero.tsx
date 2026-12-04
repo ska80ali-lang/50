@@ -1,6 +1,7 @@
 import { Check, ChevronDown, Layers, RotateCcw } from "lucide-react";
 import { BookMockup } from "./BookMockup";
 import { CTAButton } from "./CTAButton";
+import { PriceTag } from "./PriceTag";
 import { siteConfig } from "@/lib/site-config";
 
 const benefits = [
@@ -91,7 +92,8 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <PriceTag className="mt-8" />
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <CTAButton id="hero-cta" location="hero" className="w-full sm:w-auto" />
             <a
               href="#inside"

@@ -3,6 +3,7 @@ import { bonuses, facts, guideIncludes } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import { BookMockup } from "./BookMockup";
 import { CTAButton } from "./CTAButton";
+import { PriceTag } from "./PriceTag";
 
 export function PackageSummary() {
   return (
@@ -75,9 +76,7 @@ export function PackageSummary() {
                 ))}
               </ol>
               <div className="relative mt-7 pt-1">
-                {siteConfig.price && (
-                  <p className="mb-4 text-3xl font-extrabold tracking-[-0.02em]">{siteConfig.price}</p>
-                )}
+                <PriceTag tone="dark" className="mb-5 border-t border-white/10 pt-6" />
                 <CTAButton location="package" variant="gold" className="w-full" />
                 {siteConfig.fileSummary && (
                   <p className="mt-3 text-center text-[0.82rem] font-medium text-white/55">
@@ -87,7 +86,8 @@ export function PackageSummary() {
               </div>
             </article>
           ) : (
-            <div className="flex items-center justify-center">
+            <div className="flex flex-col items-center justify-center gap-5">
+              <PriceTag align="center" />
               <CTAButton location="package" className="w-full sm:w-auto" />
             </div>
           )}

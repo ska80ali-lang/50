@@ -54,7 +54,7 @@ Everything unconfirmed lives in `lib/site-config.ts` (`siteConfig`). Nothing is 
 |---|------|-------|---------------|
 | 1 | SuperProfile checkout URL | `CHECKOUT_URL` | Placeholder anchor |
 | 2 | Product language | `siteConfig.language` | FAQ shows **[Confirm product language]** |
-| 3 | Selling price (optional) | `siteConfig.price` | Not shown anywhere |
+| 3 | Selling price | `siteConfig.price` | **₹299** — shown in hero, package summary, final CTA and mobile bar; `null` hides it |
 | 4 | All 6 bonuses in current offer? | `siteConfig.bonusesIncluded` | `true` — set `false` to hide bonus section/claims |
 | 5 | Delivery method & timing | `siteConfig.deliveryDetails` | FAQ shows **[Add confirmed delivery instructions]** |
 | 6 | Lifetime / limited access | `siteConfig.accessDetails` | FAQ shows **[Confirm access duration]** |

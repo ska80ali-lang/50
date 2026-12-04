@@ -50,10 +50,20 @@ export function StickyCTA() {
     >
       <div className="mx-auto flex max-w-md items-center gap-3">
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate text-[0.88rem] font-extrabold text-navy">50 Memory Techniques</p>
-          <p className="truncate text-xs font-medium text-slate">
-            {siteConfig.price ? `${siteConfig.price} · ` : ""}486 pages · 6 bonus tools
-          </p>
+          {siteConfig.price ? (
+            <>
+              <p className="text-[1.35rem] font-extrabold leading-none tracking-[-0.03em] text-navy">
+                <span className="sr-only">Price: </span>
+                {siteConfig.price}
+              </p>
+              <p className="mt-1 truncate text-xs font-medium text-slate">+ 6 bonus tools</p>
+            </>
+          ) : (
+            <>
+              <p className="truncate text-[0.88rem] font-extrabold text-navy">50 Memory Techniques</p>
+              <p className="truncate text-xs font-medium text-slate">486 pages · 6 bonus tools</p>
+            </>
+          )}
         </div>
         <a
           href={CHECKOUT_URL}

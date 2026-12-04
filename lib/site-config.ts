@@ -53,8 +53,11 @@ export const siteConfig = {
       "Front cover of 50 Memory Techniques Every Student Should Know — The Student’s Memory Mastery Guide",
   },
 
-  /** Price is NOT displayed anywhere until set, e.g. "₹299". TODO(owner): confirm. */
-  price: null as string | null,
+  /**
+   * Selling price shown in the hero, package summary, final CTA and mobile bar.
+   * Keep it identical to the price on the checkout page. Set to null to hide it everywhere.
+   */
+  price: "₹299" as string | null,
 
   /** e.g. "English", "Hindi", "Bilingual (English + Hindi)". TODO(owner): confirm. */
   language: null as string | null,
