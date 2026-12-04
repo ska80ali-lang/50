@@ -9,7 +9,7 @@ const sequence = [
 
 export function ProblemSection() {
   return (
-    <section aria-labelledby="problem-title" className="bg-sky py-20 sm:py-24 lg:py-28">
+    <section aria-labelledby="problem-title" className="bg-sky py-16 sm:py-24 lg:py-28">
       <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="eyebrow" data-reveal>The real problem</p>

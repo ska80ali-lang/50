@@ -28,10 +28,10 @@ export function Footer() {
             </p>
           </div>
           <nav aria-label="Footer">
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-sm font-semibold sm:flex sm:flex-wrap sm:gap-x-6">
+            <ul className="grid grid-cols-2 gap-x-8 text-sm font-semibold sm:flex sm:flex-wrap sm:gap-x-6">
               {anchors.map((a) => (
                 <li key={a.href}>
-                  <a href={a.href} className="text-slate transition-colors hover:text-royal">
+                  <a href={a.href} className="inline-flex min-h-10 items-center text-slate transition-colors hover:text-royal">
                     {a.label}
                   </a>
                 </li>

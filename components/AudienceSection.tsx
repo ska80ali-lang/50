@@ -12,7 +12,7 @@ const icons: Record<AudienceIcon, LucideIcon> = {
 
 export function AudienceSection() {
   return (
-    <section aria-labelledby="audience-title" className="bg-sky-2 py-20 sm:py-24 lg:py-28">
+    <section aria-labelledby="audience-title" className="bg-sky-2 py-16 sm:py-24 lg:py-28">
       <div className="container-x">
         <div className="max-w-2xl">
           <p className="eyebrow" data-reveal>Who it’s for</p>

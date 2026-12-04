@@ -8,7 +8,7 @@ export function BonusResources() {
     <section
       id="bonuses"
       aria-labelledby="bonuses-title"
-      className="relative overflow-hidden bg-sky py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-sky py-16 sm:py-24 lg:py-28"
     >
       <div aria-hidden className="bg-dots absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
       <div className="container-x relative">
@@ -25,7 +25,7 @@ export function BonusResources() {
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {bonuses.map((b, i) => (
             <li
               key={b.n}
@@ -56,7 +56,7 @@ export function BonusResources() {
                   </span>
                 )}
               </div>
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <p className="text-[0.8rem] font-bold uppercase tracking-[0.08em] text-royal">{b.tagline}</p>
                 <h3 className="mt-1.5 text-[1.15rem] font-bold leading-snug text-navy">{b.title}</h3>
                 <p className="mt-2.5 text-[0.95rem] leading-relaxed text-slate">{b.desc}</p>

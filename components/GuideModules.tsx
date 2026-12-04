@@ -14,7 +14,7 @@ const icons: Record<ModuleIcon, LucideIcon> = {
 
 export function GuideModules() {
   return (
-    <section id="inside" aria-labelledby="inside-title" className="py-20 sm:py-24 lg:py-28">
+    <section id="inside" aria-labelledby="inside-title" className="py-16 sm:py-24 lg:py-28">
       <div className="container-x">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-2xl">
@@ -44,7 +44,7 @@ export function GuideModules() {
                 key={m.title}
                 data-reveal
                 style={{ ["--d" as string]: i % 4 }}
-                className="card group flex flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-[var(--shadow-lift)]"
+                className="card group flex flex-col p-5 transition-all sm:p-6 duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-[var(--shadow-lift)]"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid size-11 place-items-center rounded-xl bg-sky text-royal transition-colors group-hover:bg-royal group-hover:text-white">
@@ -54,7 +54,7 @@ export function GuideModules() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-5 text-[1.08rem] font-bold leading-snug text-navy">{m.title}</h3>
+                <h3 className="mt-4 text-[1.08rem] sm:mt-5 font-bold leading-snug text-navy">{m.title}</h3>
                 <p className="mt-2 text-[0.93rem] leading-relaxed text-slate">{m.desc}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5 pt-1" aria-label={`Example techniques: ${m.title}`}>
                   {m.items.map((t) => (

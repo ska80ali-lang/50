@@ -7,7 +7,7 @@ import { PriceTag } from "./PriceTag";
 
 export function PackageSummary() {
   return (
-    <section id="package" aria-labelledby="package-title" className="py-20 sm:py-24 lg:py-28">
+    <section id="package" aria-labelledby="package-title" className="py-16 sm:py-24 lg:py-28">
       <div className="container-x">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow" data-reveal>What you get</p>

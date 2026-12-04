@@ -29,7 +29,7 @@ function Loop({ items, tone }: { items: readonly string[]; tone: "old" | "new" }
 
 export function StudyComparison() {
   return (
-    <section aria-labelledby="compare-title" className="py-20 sm:py-24 lg:py-28">
+    <section aria-labelledby="compare-title" className="py-16 sm:py-24 lg:py-28">
       <div className="container-x">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow" data-reveal>The shift</p>

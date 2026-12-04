@@ -51,7 +51,7 @@ function buildFaqs(): FaqItem[] {
 
 export function FAQ() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-sky py-20 sm:py-24 lg:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="bg-sky py-16 sm:py-24 lg:py-28">
       <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow" data-reveal>FAQ</p>

@@ -30,9 +30,13 @@ export const siteConfig = {
 
   /**
    * Public URL of the deployed site. Used for canonical/OG/sitemap.
-   * Set NEXT_PUBLIC_SITE_URL in Vercel, or edit the fallback.
+   * Uses NEXT_PUBLIC_SITE_URL if set, otherwise Vercel's production domain automatically.
    */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://memorymastery.vercel.app"),
 
   cta: {
     primary: "Get the Guide",
@@ -75,7 +79,7 @@ export const siteConfig = {
    * Hide FAQ items whose answers are still unconfirmed (instead of showing
    * a bracketed owner placeholder). Set to true if you launch before confirming.
    */
-  hideUnconfirmedFaqs: false,
+  hideUnconfirmedFaqs: true,
 
   /** Technical delivery info from the current product listing. Set to null to hide. */
   fileSummary: "4 digital files · 16.09 MB total" as string | null,

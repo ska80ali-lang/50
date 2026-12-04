@@ -43,7 +43,7 @@ export function FinalCTA() {
             ))}
           </ul>
           <div data-reveal className="mt-10">
-            <PriceTag tone="dark" className="mb-6 justify-center lg:justify-start" />
+            <PriceTag tone="dark" stackOnMobile className="mb-6 lg:justify-start" />
             <CTAButton location="final" variant="gold" className="w-full sm:w-auto sm:min-w-[260px]" />
             <p className="mt-4 text-sm text-white/55">{siteConfig.cta.checkoutNote}</p>
           </div>

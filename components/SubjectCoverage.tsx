@@ -26,7 +26,7 @@ const accents = ["bg-royal", "bg-gold", "bg-navy"];
 
 export function SubjectCoverage() {
   return (
-    <section aria-labelledby="subjects-title" className="py-20 sm:py-24 lg:py-28">
+    <section aria-labelledby="subjects-title" className="py-16 sm:py-24 lg:py-28">
       <div className="container-x grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
         <div>
           <p className="eyebrow" data-reveal>Subject-wise memory mastery</p>
